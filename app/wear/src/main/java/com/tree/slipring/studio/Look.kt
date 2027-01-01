@@ -54,6 +54,9 @@ object Looks {
         return runCatching { JSONObject(if (own.exists()) own.readText() else context.assets.open(FILE).bufferedReader().use { it.readText() }) }.getOrNull()
     }
 
+    /** Whether a face has brought its own look yet. */
+    fun own(context: Context) = File(context.filesDir, FILE).exists()
+
     fun save(context: Context, text: String) {
         require(JSONObject(text).getJSONArray("looks").length() > 0)
         val fresh = File(context.filesDir, "$FILE.new")

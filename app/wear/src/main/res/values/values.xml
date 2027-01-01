@@ -7,5 +7,5 @@
     <string name="tile_weather">The weather now and in the next hours, in the style of your face</string>
     <string name="tile_apps">Up to eight shortcuts, in the style of your face</string>
     <!-- How the phone finds this app -->
-    <string-array name="android_wear_capabilities"><item>slipring_studio_watch</item></string-array>
+    <string-array name="android_wear_capabilities"><item>slipring_studio_watch</item><item>slipring_studio_tiles</item></string-array>
 </resources>

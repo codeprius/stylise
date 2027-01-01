@@ -76,12 +76,16 @@ class WatchLink(private val context: Context) {
         )
     }
 
+    /** Watches whose Stylise app knows tiles; older versions of it don't say so. */
+    private suspend fun tiled(): Set<String> = Wearable.getCapabilityClient(context)
+        .getCapability("slipring_studio_tiles", CapabilityClient.FILTER_REACHABLE).await().nodes.map { it.id }.toSet()
+
     /** The connected watch's name, and whether the Stylise watch app is on it. */
     suspend fun app(): JSONObject = try {
         val withApp = ready()
         val node = withApp.firstOrNull { it.isNearby } ?: withApp.firstOrNull()
         val near = node ?: Wearable.getNodeClient(context).connectedNodes.await().firstOrNull()
-        JSONObject().put("name", near?.displayName ?: "").put("installed", node != null)
+        JSONObject().put("name", near?.displayName ?: "").put("installed", node != null).put("old", node != null && node.id !in tiled())
     } catch (e: Exception) {
         JSONObject().put("name", "").put("installed", false)
     }

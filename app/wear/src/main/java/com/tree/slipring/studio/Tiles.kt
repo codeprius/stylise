@@ -20,6 +20,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** A tile that is drawn as one picture in the style of the watch face, with touch areas on top. */
 abstract class MatchTile(private val kind: String) : TileService() {
@@ -34,6 +36,8 @@ abstract class MatchTile(private val kind: String) : TileService() {
     override fun onTileRequest(requestParams: RequestBuilders.TileRequest): ListenableFuture<TileBuilders.Tile> = answer {
         val screen = requestParams.deviceConfiguration
         val wide = screen.screenWidthDp.coerceAtLeast(1)
+        // Looks sent before this version of the app was here are still waiting in the data layer
+        if (!Looks.own(applicationContext)) withTimeoutOrNull(2_500) { runInterruptible(Dispatchers.IO) { runCatching { Tilemail.collect(applicationContext) } } }
         val look = checkNotNull(Looks.now(applicationContext)) { "No look" }
         val values = values(look)
         val size = (wide * screen.screenDensity).toInt().coerceIn(200, 480)
