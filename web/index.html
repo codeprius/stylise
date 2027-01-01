@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stylise</title>
+<meta name="description" content="Design watch faces and matching tiles for Galaxy Watch from your own pictures.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true"></div>
+<main id="welcome">
+  <canvas id="wBack" aria-hidden="true"></canvas>
+  <h1>Stylise</h1>
+  <div class="wWatch"><i class="wStrap" aria-hidden="true"></i><i class="wStrap low" aria-hidden="true"></i><i class="wCrown" aria-hidden="true"></i>
+    <button id="wGo"><svg viewBox="-160 -160 320 320" aria-hidden="true"><g id="wMarks"></g></svg><span id="wT"></span><small id="wS"></small></button></div>
+  <p id="wState" role="status"></p>
+  <button id="wAlt"></button>
+  <section id="wPair" hidden>
+    <div id="w-pair" hidden><h2>Let your watch know this phone</h2><p class="wOnce">Only needed this first time.</p>
+      <ol><li>On the watch, open <b>Settings</b>, <b>Developer options</b>, and turn on <b>Wireless debugging</b>.</li><li>Tap <b>Pair new device</b>. A six-digit code appears.</li></ol>
+      <details><summary>I don’t see Developer options</summary><p>On the watch, open Settings, About watch, Software information, and tap Software version seven times. Then go back to Settings. If Wireless debugging is greyed out, turn on ADB debugging first.</p></details>
+      <p id="wFound" class="wFound" role="status"></p>
+      <label class="wCode"><input id="wCode" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="Six-digit code from the watch"><span id="wBoxes" aria-hidden="true"></span></label>
+      <label id="wFar" class="wFar" hidden>Still not found? Type the address the watch shows with the code<input id="wAddr" autocomplete="off" placeholder="192.168.1.20:41234"></label>
+      <p id="wErr" class="wErr" role="alert"></p><button id="wNo" class="wQuiet">Cancel</button></div>
+    <div id="w-port" hidden><h2>One more number</h2><p>Your watch knows this phone now. Close the code on the watch and type the address at the top of its Wireless debugging screen.</p>
+      <label class="wFar">Address<input id="wAddr2" autocomplete="off" placeholder="192.168.1.20:41234"></label><p id="wErr2" class="wErr" role="alert"></p><button id="wGo2" class="wGold">Install</button><button id="wNo2" class="wQuiet">Cancel</button></div>
+    <div id="w-note" hidden><h2>This is the preview version</h2><p>In the phone app, this button puts Stylise on your watch over Wi‑Fi. Here you can go straight to designing.</p><button id="wOk" class="wGold">Start designing</button></div>
+  </section>
+</main>
+<main id="acct" hidden>
+  <canvas id="aBack" aria-hidden="true"></canvas>
+  <div id="aDial" class="aDial" aria-hidden="true"><svg viewBox="-50 -50 100 100"><path d="M0 -36V-30M36 0H30M0 36V30M-36 0H-30" stroke="#f7e2ab" stroke-width="3" stroke-linecap="round"/><path d="M0 0L-17 -10M0 0L23 -14" stroke="#fff2da" stroke-width="4" stroke-linecap="round"/><circle r="4" fill="#dcae4c"/></svg></div>
+  <h2 id="aT"></h2><p id="aSub" class="aSub"></p>
+  <form id="aForm" novalidate>
+    <div class="aSeg" role="group" aria-label="Account"><button type="button" id="aUp">Create account</button><button type="button" id="aSign">Sign in</button></div>
+    <button type="button" id="aGoogle" class="aGoogle" hidden>Continue with Google</button><p id="aOr" class="aOr" hidden><span>or with your email</span></p>
+    <label>Email<input id="aMail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false"></label>
+    <label>Password<span class="aRow"><input id="aPass" type="password" maxlength="128"><button type="button" id="aSee">Show</button></span></label>
+    <button id="aGo" class="wGold"></button><button type="button" id="aForgot" class="wQuiet">Forgot password</button>
+    <p class="aFine">Your faces, and the pictures in them, are stored in your account. Other people using Stylise can’t see them.</p>
+  </form>
+  <div id="aIn" hidden><p id="aState"></p><div id="aActs"><button id="aSave" class="wGold">Save now</button><button id="aOut" class="aLine">Sign out</button><button id="aDel" class="wQuiet">Delete account</button></div>
+    <div id="aAsk" hidden><p id="aWhat"></p><input id="aPass2" type="password" autocomplete="current-password" aria-label="Your password" placeholder="Your password"><button id="aYes" class="wGold"></button><button id="aNo" class="wQuiet">Cancel</button></div></div>
+  <p id="aMsg" class="wErr" role="alert"></p>
+  <button id="aSkip" class="wQuiet aSkip"></button>
+</main>
+<main id="start" class="screen">
+  <header class="top"><h1>Stylise</h1><button id="acctBtn" class="quiet acctbtn" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.500 21c.6-4.800 4-7.200 8.500-7.200s7.900 2.400 8.500 7.200Z" fill="currentColor"/></svg></button><button id="watchBtn" class="quiet watchbtn" aria-haspopup="dialog"><span id="watchPic"></span><span id="watchName"></span></button></header>
+  <section class="hero">
+    <button class="body" id="heroBody" aria-label="Customise this watch face"><div class="watch" id="heroWatch"></div></button>
+    <div class="under"><button id="worn" class="worn" hidden></button><button id="resend" class="quiet" hidden>Update the faces on my watch</button></div>
+    <div class="pitch"><h2>Start with a picture</h2><p>It sets the colours, the lettering and the layout of six watch faces. Then change anything you like.</p>
+    <button id="pickPic" class="main">Choose a picture</button></div>
+  </section>
+  <section id="tilesBox" class="tilesbox" hidden><h3>Tiles to match</h3><div id="tilesRow" class="tilesrow"></div><p>On the watch, swipe past your last tile, tap Add tiles and pick the ones from Stylise. They follow your face from then on. Weather comes from Open-Meteo.com.</p><div class="tilesacts"><button id="tilesApps" class="quiet">Choose apps</button><button id="tilesGoal" class="quiet"></button></div></section>
+  <section><h3>Or try one of these</h3><div id="samples" class="samples"></div><h3>No picture needed</h3><div class="cards"><button data-face="noir" class="card alley"><img src="samples/noir.webp" alt="" width="84" height="84"><span><b>Rain Check</b>Trust no one. Bring an umbrella.</span></button><button data-face="nova" class="card space"><img src="samples/nova.webp" alt="" width="84" height="84"><span><b>Star Jump</b>New planet, same old you.</span></button><button data-face="caped" class="card comic"><img src="samples/caped.webp" alt="" width="84" height="84"><span><b>Hero Hour</b>Punches time in the face.</span></button><button data-face="bits" class="card bits"><img src="samples/bits.webp" alt="" width="84" height="84"><span><b>Bit Matrix</b>There are 10 kinds of people.</span></button><button data-face="fox" class="card foxink"><img src="samples/fox.webp" alt="" width="84" height="84"><span><b>Fox &amp; Ink</b>Falls in the ink. Every. Hour.</span></button><button data-face="tea" class="card teaset"><img src="samples/tea.webp" alt="" width="84" height="84"><span><b>Tea Time</b>One mouse, zero table manners.</span></button><button data-face="concrete" class="card tower"><img src="samples/concrete.webp" alt="" width="84" height="84"><span><b>Concrete</b>Looks grumpy, keeps good time.</span></button><button data-face="gothic" class="card crypt"><img src="samples/gothic.webp" alt="" width="84" height="84"><span><b>Gothic Night</b>Goes bump on the hour.</span></button><button data-face="timeless" class="card classic"><img src="samples/timeless.webp" alt="" width="84" height="84"><span><b>Timeless</b>Grandpa would approve.</span></button><button data-face="jungle" class="card jungle"><img src="samples/jungle.webp" alt="" width="84" height="84"><span><b>Jungle Drops</b>The plant that waters itself.</span></button><button data-face="walker" class="card pixel"><img src="samples/walk.webp" alt="" width="84" height="84"><span><b>Pixel Walk</b>Gets your steps in for you.</span></button></div><button id="import" class="quiet wide">Open a face someone shared</button></section>
+  <section id="favBox" hidden><h3>Favourite faces</h3><div id="favs" class="grid"></div></section>
+  <section id="mineBox" hidden><h3>Saved faces</h3><div id="mine" class="grid"></div></section>
+</main>
+
+<main id="faces" class="screen" hidden>
+  <header class="top"><button class="back" data-go="start" aria-label="Back">‹</button><h2>Faces from your picture</h2></header>
+  <div class="themebar"><div id="themePic" class="pic"></div><div id="swatches" class="swatches"></div></div>
+  <div id="looks" class="chips" role="group" aria-label="Look"></div>
+  <div id="six" class="grid six"></div>
+</main>
+
+<main id="edit" class="screen" hidden>
+  <header class="top"><button class="back" data-go="start" aria-label="Back">‹</button><input id="name" aria-label="Name of this face" maxlength="30" autocomplete="off"><button id="undo" class="icon" aria-label="Undo">↶</button><button id="redo" class="icon" aria-label="Redo">↷</button><button id="share" class="quiet">Share</button></header>
+  <div class="bench">
+    <div class="stage body"><div class="watch big" id="stage"></div><button id="tileView" class="tileview" hidden></button><div class="frame" id="frame" hidden><i></i></div><b id="gx" hidden></b><b id="gy" hidden></b></div>
+    <div class="under"><div class="modes" role="group" aria-label="Preview"><button id="mAwake" aria-pressed="true">Awake</button><button id="mAod" aria-pressed="false">Always-on</button><button id="mTiles" aria-pressed="false">Tiles</button></div>
+    <button id="live" class="live" role="switch" aria-checked="true" aria-label="Update the watch while editing" hidden><i aria-hidden="true"></i><span id="liveT" role="status"></span></button></div>
+  </div>
+  <div class="panel">
+    <div id="strip" class="chips strip" role="group" aria-label="Parts"></div>
+    <div id="scroll" class="scroll"><div id="controls" class="controls"></div>
+    <footer class="dock"><p id="watchState">Sends this face to your watch</p><button id="keep" class="quiet">Save</button><button id="send" class="main">Put on watch</button></footer></div>
+  </div>
+</main>
+
+<dialog id="dlg"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="row" id="dlgA"></div></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="picFile" accept="image/*" hidden><input type="file" id="faceFile" accept="*/*" hidden>
+<script src="engine.js"></script><script src="extras.js"></script><script src="cases.js"></script><script src="intro.js"></script><script src="welcome.js"></script><script src="cloud-config.js"></script><script src="cloud.js"></script><script src="account.js"></script><script src="apk.js"></script><script src="tiles.js"></script><script src="ui.js"></script>
+</body>
+</html>

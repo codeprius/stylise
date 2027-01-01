@@ -1,0 +1,33 @@
+/* Watch bodies for the previews: simple drawings of each family's shape, not exact replicas.
+   Units: the screen is a circle of radius 200 around 0,0. */
+const WATCHES = {
+  w4: { name: 'Watch4', kind: 'slim', metal: '#5d6163' }, w4c: { name: 'Watch4 Classic', kind: 'classic', metal: '#4a4d50', notch: 1 },
+  w5: { name: 'Watch5', kind: 'slim', metal: '#8d9294' }, w5p: { name: 'Watch5 Pro', kind: 'pro', metal: '#6f7070' },
+  w6: { name: 'Watch6', kind: 'slim', metal: '#a9adae', thin: 1 }, w6c: { name: 'Watch6 Classic', kind: 'classic', metal: '#b4b8ba', notch: 1, thin: 1 },
+  fe: { name: 'Watch FE', kind: 'slim', metal: '#b79f92' }, w7: { name: 'Watch7', kind: 'slim', metal: '#7f8a80', thin: 1 },
+  u1: { name: 'Watch Ultra', kind: 'ultra', metal: '#8b8c8a' }, w8: { name: 'Watch8', kind: 'cushion', metal: '#6b7073' },
+  w8c: { name: 'Watch8 Classic', kind: 'cushion', metal: '#54585b', bezel: 1 }, w9: { name: 'Watch9', kind: 'cushion', metal: '#a6aaac' }, u2: { name: 'Watch Ultra 2', kind: 'ultra', metal: '#9a9b98', numbers: 1 }
+};
+/* Which drawing fits a real watch: by model code (exact, survives renaming), else by its Bluetooth name. */
+const CODES = [[/^SM-R86[16]/, 'fe'], [/^SM-R8[67]/, 'w4'], [/^SM-R8[89]/, 'w4c'], [/^SM-R92/, 'w5p'], [/^SM-R9[01]/, 'w5'], [/^SM-R9[34]/, 'w6'], [/^SM-R9[56]/, 'w6c'], [/^SM-L3[01]/, 'w7'], [/^SM-L3[23]/, 'w8'], [/^SM-L3[45]/, 'w9'], [/^SM-L50/, 'w8c'], [/^SM-L70/, 'u1'], [/^SM-L71/, 'u2']];
+function watchFor(name, code) {
+  const c = CODES.find(([r]) => r.test(code || '')); if (c) return c[1];
+  const flat = s => s.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]/g, ''), n = flat(name || '');
+  return Object.keys(WATCHES).sort((a, b) => WATCHES[b].name.length - WATCHES[a].name.length).find(k => { const i = n.indexOf(flat(WATCHES[k].name)); return i >= 0 && !/^\d/.test(n.slice(i + flat(WATCHES[k].name).length)); }) || null;
+}
+let caseN = 0;
+function caseSvg(id) {
+  const w = WATCHES[id] || WATCHES.w4, k = 'c' + caseN++, m = w.metal, hi = mix(m, '#FFFFFF', .45), lo = mix(m, '#000000', .5), deep = mix(m, '#000000', .72);
+  const sq = (r, n) => { let d = ''; for (let i = 0; i <= 72; i++) { const t = i * 5 * D2R, c = Math.cos(t), s = Math.sin(t); d += (i ? 'L' : 'M') + (r * Math.sign(c) * Math.abs(c) ** (2 / n)).toFixed(1) + ' ' + (r * Math.sign(s) * Math.abs(s) ** (2 / n)).toFixed(1); } return d + 'Z'; };
+  const ring = (r, f, x = '') => `<circle r="${r}" fill="${f}" ${x}/>`, met = `url(#${k}m)`, lip = `url(#${k}l)`;
+  const button = (a, r, len, wd, f = met) => `<rect x="${r}" y="${-len / 2}" width="${wd}" height="${len}" rx="${wd / 2.4}" fill="${f}" stroke="${deep}" stroke-width="1.5" transform="rotate(${a})"/>`;
+  const ticks = (n, r1, r2, wd, c, big = 0) => Array.from({ length: n }, (_, i) => `<path d="M0 ${-r1}V${-(big && i % big === 0 ? r2 + 5 : r2)}" stroke="${c}" stroke-width="${big && i % big === 0 ? wd * 1.7 : wd}" transform="rotate(${i * 360 / n})"/>`).join('');
+  const strap = h => [1, -1].map(s => `<path transform="scale(1 ${s})" d="M-${h} 150L-${h - 8} 330H${h - 8}L${h} 150Z" class="strap"/><path transform="scale(1 ${s})" d="M-${h - 16} 235L-${h - 22} 330M${h - 16} 235L${h - 22} 330" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/>`).join('');
+  let o = '';
+  if (w.kind === 'slim') { const r = w.thin ? 219 : 225; o = strap(118) + `<path d="M-132 ${-r + 26}Q-120 -246 -100 -250H100Q120 -246 132 ${-r + 26}ZM-132 ${r - 26}Q-120 246 -100 250H100Q120 246 132 ${r - 26}Z" fill="${lo}"/>` + button(-28, r - 5, 62, 13) + button(28, r - 5, 62, 13) + ring(r, met, `stroke="${deep}" stroke-width="1.5"`) + ring(r - 9, '#08090a'); }
+  else if (w.kind === 'classic') { const r = w.thin ? 238 : 244; o = strap(116) + `<path d="M-140 -190L-122 -262H-94L-88 -210ZM140 -190L122 -262H94L88 -210ZM-140 190L-122 262H-94L-88 210ZM140 190L122 262H94L88 210Z" fill="${met}" stroke="${deep}"/>` + button(-30, r - 4, 38, 17) + button(30, r - 4, 38, 17) + ring(r, lo) + ring(r - 3, met) + ticks(120, r - 8, r - 1, 1.6, deep) + ring(r - 9, lip, `stroke="${deep}" stroke-width="1.5"`) + ring(r - 15, 'none', `stroke="${hi}" stroke-opacity=".5" stroke-width="1.5"`) + ring(207, deep) + ring(204, '#050606'); }
+  else if (w.kind === 'pro') { o = strap(120) + `<path d="M-146 -186Q-130 -258 -104 -262H104Q130 -258 146 -186ZM-146 186Q-130 258 -104 262H104Q130 258 146 186Z" fill="${lo}"/>` + button(-27, 229, 58, 15) + button(27, 229, 58, 15) + ring(236, met, `stroke="${deep}" stroke-width="1.5"`) + ring(226, lip) + ring(213, deep) + ring(208, '#050606'); }
+  else if (w.kind === 'ultra') { o = strap(134) + button(-24, 246, 46, 17) + button(24, 246, 46, 17) + button(0, 247, 40, 19, '#e2652a') + `<path d="${sq(252, 3.7)}" fill="${met}" stroke="${deep}" stroke-width="2"/><path d="${sq(243, 3.7)}" fill="${lo}" fill-opacity=".45"/>` + ring(240, lip, `stroke="${deep}" stroke-width="1.5"`) + (w.numbers ? ring(236, mix(m, '#000000', .8)) + Array.from({ length: 12 }, (_, i) => `<text transform="rotate(${i * 30}) translate(0 -214)" text-anchor="middle" font-size="18" font-family='"S condensed"' fill="#e8e8e6">${i * 5 || 60}</text>`).join('') + ticks(60, 211, 206, 1.2, '#e8e8e6') : ticks(60, 235, 226, 1.6, deep, 5)) + ring(207, '#050606'); }
+  else { o = strap(126) + button(-26, 236, 48, 14) + button(26, 236, 48, 14) + (w.bezel ? button(0, 238, 34, 15) : '') + `<path d="${sq(w.bezel ? 250 : 240, 3.3)}" fill="${met}" stroke="${deep}" stroke-width="2"/><path d="${sq(w.bezel ? 243 : 233, 3.3)}" fill="none" stroke="${hi}" stroke-opacity=".45" stroke-width="2"/>` + (w.bezel ? ring(238, lo) + ring(235, lip) + ticks(60, 231, 222, 1.7, hi, 5) + ring(236, 'none', `stroke="${deep}" stroke-width="4" stroke-dasharray="3 3.18"`) + ring(208, deep) : ring(214, lo) + ring(212, '#0b0c0d')) + ring(205, '#050606'); }
+  return `<svg class="case" viewBox="-292 -292 584 584" aria-hidden="true"><defs><linearGradient id="${k}m" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${hi}"/><stop offset=".45" stop-color="${m}"/><stop offset="1" stop-color="${lo}"/></linearGradient><linearGradient id="${k}l" x1="1" y1="1" x2="0" y2="0"><stop stop-color="${hi}"/><stop offset=".4" stop-color="${m}"/><stop offset="1" stop-color="${lo}"/></linearGradient><linearGradient id="${k}f" x1="0" y1="-292" x2="0" y2="292" gradientUnits="userSpaceOnUse"><stop stop-color="#000"/><stop offset=".09" stop-color="#fff"/><stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="${k}k"><rect x="-292" y="-292" width="584" height="584" fill="url(#${k}f)"/></mask></defs><g mask="url(#${k}k)">${o}</g></svg>`;
+}

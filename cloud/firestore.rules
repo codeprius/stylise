@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Everyone can reach only what is under their own account. Everything else is closed.
+    match /users/{uid}/{box}/{item} {
+      allow read, write: if request.auth != null && request.auth.uid == uid && box in ['faces', 'pics'];
+    }
+  }
+}

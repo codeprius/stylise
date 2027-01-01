@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">My Stylise</string>
+  <string name="cfg_face">Face</string>
+  <string name="cfg_colour">Colour</string>
+  <string name="cfg_backdrop">Background</string>
+  <string name="cfg_sweep">Second hand</string>
+  <string name="cfg_readings">Readings</string>
+  <string name="face_0">~name0~</string>
+  <string name="face_1">~name1~</string>
+  <string name="face_2">~name2~</string>
+  <string name="face_3">~name3~</string>
+  <string name="face_4">~name4~</string>
+  <string name="face_5">~name5~</string>
+  <string name="face_6">~name6~</string>
+  <string name="face_7">~name7~</string>
+  <string name="colour_0">Original</string>
+  <string name="colour_1">Gold</string>
+  <string name="colour_2">Coral</string>
+  <string name="colour_3">Mint</string>
+  <string name="colour_4">Sky</string>
+  <string name="colour_5">Violet</string>
+  <string name="colour_6">White</string>
+  <string name="back_0">Original</string>
+  <string name="back_1">Softer</string>
+  <string name="back_2">Faint</string>
+  <string name="back_3">Off</string>
+</resources>
