@@ -17,7 +17,7 @@ jobs:
         working-directory: app
         run: |
           chmod +x gradlew
-          ./gradlew :wear:testDebugUnitTest :phone:assembleDebug --stacktrace --no-daemon 2>&1 | tee build.log
+          ./gradlew :wear:testDebugUnitTest :phone:assembleDebug --continue --stacktrace --no-daemon 2>&1 | tee build.log
           exit ${PIPESTATUS[0]}
       - name: Show what went wrong
         if: failure()

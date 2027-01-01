@@ -17,6 +17,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
 import kotlin.math.roundToInt
+import kotlinx.coroutines.withTimeout
 
 /** Today's movement and heart rate, as the watch reports them in the background. Everything stays on the watch. */
 class Vitals(private val context: Context) {
@@ -30,14 +31,15 @@ class Vitals(private val context: Context) {
         val wanted = buildSet { if (maySteps) addAll(MOVEMENT); if (mayHeart) add(DataType.HEART_RATE_BPM) }
         val state = "${Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, 0)} ${wanted.map { it.name }.sorted()}"
         if (wanted.isEmpty() || store.getString("listening", "") == state) return
-        try {
+        // A tile has only seconds to answer, so a health service that stays silent must not hold it up
+        try { withTimeout(2_500) {
             val client = HealthServices.getClient(context).passiveMonitoringClient
             val able = client.getCapabilitiesAsync().await().supportedDataTypesPassiveMonitoring
             val types = wanted.filter { it in able }.toSet()
-            if (types.isEmpty()) return
+            if (types.isEmpty()) return@withTimeout
             client.setPassiveListenerServiceAsync(VitalsService::class.java, PassiveListenerConfig.builder().setDataTypes(types).build()).await()
             store.edit().putString("listening", state).apply()
-        } catch (e: Exception) {
+        } } catch (e: Exception) {
             android.util.Log.w("SlipringStudio", "The watch does not report health data yet", e)
         }
     }
