@@ -1,6 +1,6 @@
 /* The account screen: create an account, sign in, and what is kept in it. Shown once after the first screen, later from the person button. */
 const account = (() => {
-  const $ = id => document.getElementById(id), box = $('acct'), demo = !window.SlipringNative, can = cloud.on || demo, under = [...document.querySelectorAll('main.screen')]; let up = true, first = false, notify = () => { }, count = async () => 0;
+  const $ = id => document.getElementById(id), box = $('acct'), demo = !window.SlipringNative, can = cloud.on && !demo, under = [...document.querySelectorAll('main.screen')]; let up = true, first = false, notify = () => { }, count = async () => 0;
   const WORDS = {
     EMAIL_EXISTS: 'That email already has an account. Type its password to sign in.', EMAIL_NOT_FOUND: 'That email and password don’t match.', INVALID_PASSWORD: 'That email and password don’t match.', INVALID_LOGIN_CREDENTIALS: 'That email and password don’t match.', INVALID_EMAIL: 'That doesn’t look like an email address.', MISSING_PASSWORD: 'Type your password.', WEAK_PASSWORD: 'Use at least 8 characters.',
     TOO_MANY_ATTEMPTS_TRY_LATER: 'Too many tries. Wait a few minutes, or reset your password.', USER_DISABLED: 'This account has been switched off.', OFFLINE: 'No internet connection. Check it and try again.', OPERATION_NOT_ALLOWED: 'Signing in with email and password isn’t switched on in Firebase yet.', CONFIGURATION_NOT_FOUND: 'Authentication hasn’t been started in Firebase yet.',
